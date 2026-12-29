@@ -1,7 +1,6 @@
-// require("babel-polyfill");
-const AWS = require('aws-sdk')
+const { S3 } = require('@aws-sdk/client-s3')
 const sharp = require('sharp')
-const s3 = new AWS.S3()
+const s3 = new S3()
 
 const Converter = {}
 
@@ -24,8 +23,8 @@ Converter.downloadImage = params => {
   return new Promise((resolve, reject) => {
     console.log('downloadImage start...')
     s3.getObject(params)
-      .promise()
-      .then(data => resolve(data.Body))
+      .then(data => data.Body.transformToByteArray())
+      .then(resolve)
       .catch(err => reject(err))
   })
 }
@@ -63,7 +62,8 @@ Converter.uploadImage = (buffer, filename) => {
       ACL: 'public-read',
     }
 
-    s3.upload(params, (err, data) => (err ? reject(err) : resolve(data)))
+    const Location = `https://${params.Bucket}.s3.amazonaws.com/${encodeURIComponent(filename)}`
+    s3.putObject(params, err => (err ? reject(err) : resolve({ Location })))
   })
 }
 
