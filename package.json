@@ -4,7 +4,7 @@
   "description": "",
   "main": "convert.js",
   "scripts": {
-    "sharpfix": "npm install --platform=linux --arch=x64 sharp",
+    "sharpfix": "npm install --os=linux --cpu=x64 --libc=glibc sharp",
     "deploy": "npm run sharpfix && sls deploy",
     "serve": "npm run deploy && sls logs -f save --tail",
     "debug": "SLS_DEBUG=* npm run deploy && sls logs -f save --tail",
@@ -22,13 +22,7 @@
   },
   "homepage": "https://github.com/daviseford/svgtopng-node-serverless#readme",
   "dependencies": {
-    "@types/node": "9.4.6",
-    "aws-sdk": "2.983.0",
-    "babel-polyfill": "6.26.0",
-    "sharp": "^0.29.0"
-  },
-  "devDependencies": {
-    "babel-cli": "^6.26.0",
-    "babel-preset-env": "^1.7.0"
+    "@aws-sdk/client-s3": "^3.1199.0",
+    "sharp": "^0.35.6"
   }
 }
